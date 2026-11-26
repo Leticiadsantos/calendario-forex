@@ -1,0 +1,34 @@
+CALENDARIO AUTOMATICO (Forex Factory) PARA O DIARIO DO TRADER
+==============================================================
+O GitHub baixa o calendario da semana a cada 30 minutos e guarda em um
+arquivo publico (calendar.json). O Diario do Trader le esse arquivo.
+Custa nada e nao precisa deixar o computador ligado.
+
+PASSO A PASSO (uma vez so, uns 5 minutos)
+1) Entre em github.com (crie a conta gratis, se precisar).
+2) Clique em "New repository". Nome: calendario-trader. Marque "Public".
+   Clique em "Create repository".
+3) Clique em "uploading an existing file" e envie TUDO desta pasta,
+   mantendo a pasta oculta ".github/workflows/calendario.yml".
+   Dica: se nao conseguir subir a pasta oculta, use "Add file > Create new
+   file", digite o nome  .github/workflows/calendario.yml  e cole o conteudo
+   do arquivo calendario.yml. Depois envie tambem o calendar.json.
+4) Abra a aba "Actions". Se pedir, clique em "I understand my workflows,
+   enable them". Escolha "Atualizar calendario economico" e clique em
+   "Run workflow". Espere ficar verde (1 minuto).
+5) Se der erro de permissao: Settings > Actions > General > Workflow
+   permissions > "Read and write permissions" > Save. Rode de novo.
+6) No repositorio, abra o arquivo calendar.json, clique em "Raw" e copie o
+   endereco da barra do navegador. Ele tem este formato:
+   https://raw.githubusercontent.com/SEU-USUARIO/calendario-trader/main/calendar.json
+7) No Diario do Trader: aba Noticias > "Fonte automatica" > cole o endereco
+   > "Salvar e atualizar".
+
+OBSERVACOES
+- Os horarios aparecem no fuso do seu navegador.
+- O GitHub pode atrasar alguns minutos nos horarios agendados.
+- Se o calendario parar de atualizar, abra Actions e clique em
+  "Run workflow" (o GitHub pausa agendamentos de repositorios parados).
+- Se o endereco falhar, o app volta sozinho para as outras fontes.
+- Os dados vem do feed semanal publico do Forex Factory e podem mudar ou sair
+  do ar sem aviso.
