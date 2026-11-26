@@ -1,0 +1,32 @@
+name: Atualizar calendario economico
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar calendario da semana
+        run: |
+          UA="Mozilla/5.0 (compatible; DiarioTrader/1.0)"
+          curl -fsSL -A "$UA" https://nfs.faireconomy.media/ff_calendar_thisweek.json -o this.json
+          curl -fsSL -A "$UA" https://nfs.faireconomy.media/ff_calendar_nextweek.json -o next.json || echo '[]' > next.json
+          jq -e 'type=="array"' this.json > /dev/null
+          jq -e 'type=="array"' next.json > /dev/null || echo '[]' > next.json
+          jq -s '.[0] + .[1]' this.json next.json > calendar.json
+          rm -f this.json next.json
+
+      - name: Salvar se mudou
+        run: |
+          git config user.name "calendario-bot"
+          git config user.email "calendario-bot@users.noreply.github.com"
+          git add calendar.json
+          git diff --cached --quiet || (git commit -m "Atualiza calendario" && git push)
